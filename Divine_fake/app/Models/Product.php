@@ -14,6 +14,7 @@ class Product extends Model
         'price',
         'description',
         'image', 
+        'banner',
         'is_active',
     ];
 

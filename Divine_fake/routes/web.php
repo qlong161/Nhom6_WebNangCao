@@ -57,3 +57,16 @@ Route::get('/payment/vnpay/{orderCode}', [VnpayController::class, 'pay'])
 
 Route::get('/payment/vnpay/callback', [VnpayController::class, 'vnpayReturn'])
     ->name('vnpay.return');
+
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get('/', fn () => view('admin.dashboard'))->name('dashboard');
+
+        Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
+        Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
+        Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->only(['index', 'edit', 'update', 'destroy']);
+    });
+
